@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day Surprise</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+  }
+
+ #message {
+    font-size: 2em;
+    margin-bottom: 20px;
+    z-index: 10;
+    position: relative;
+  }
+
+btn {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #ff6b81;
+    color: white;
+    transition: transform 0.2s;
+    z-index: 10;
+    position: relative;
+  }
+
+.btn:hover {
+    transform: scale(1.1);
+  }
+
+#rose {
+    position: absolute;
+    bottom: -200px;
+    width: 100px;
+    transition: bottom 2s ease-in-out;
+    z-index: 10;
+  }
+
+/* Boy-girl animation container */
+  #animation {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin-top: 30px;
+    display: none;
+    z-index: 10;
+  }
+
+  .person {
+    width: 50px;
+    height: 100px;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+  }
+
+#boy {
+    left: 20px;
+    background-color: #3498db;
+  }
+
+#girl {
+    right: 20px;
+    background-color: #e91e63;
+  }
+
+#roseAnim {
+    width: 30px;
+    position: absolute;
+    bottom: 80px;
+    left: 60px;
+    transition: left 2s ease-in-out;
+  }
+
+#nextBtn {
+    display: none;
+    z-index: 10;
+    position: relative;
+  }
+
+/* Petals */
+  .petal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: (rose photo.png') no-repeat center/contain;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.8;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+ @keyframes fall {
+    0% {
+      transform: translateY(-50px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0.8;
+    }
+  }
+
+</style>
+</head>
+<body>
+<div id="message">Hey <span id="name">AMAYA</span>, will you be the one in my life 🫴🏻?</div>
+<div id="buttons">
+  <button class="btn" onclick="firstYes()">Yes😍</button>
+  <button class="btn" onclick="firstNo()">No</button>
+</div>
+<img id="rose" src="https://i.ibb.co/7WzL8Z6/rose.png" alt="Rose">
+
+<!-- Boy-girl animation -->
+<div id="animation">
+  <div id="boy" class="person"></div>
+  <div id="girl" class="person"></div>
+  <img id="roseAnim" src="https://i.ibb.co/7WzL8Z6/rose.png" alt="Rose">
+</div>
+
+
+<!-- Next button -->
+<button id="nextBtn" class="btn" onclick="showFinal()">Next</button>
+
+
+<script>
+function firstYes() {
+  document.getElementById('message').textContent = 'Will you be the Rose in my heart🤌🏻?';
+  document.getElementById('buttons').innerHTML = `
+    <button class="btn" onclick="secondYes()">Yes</button>
+    <button class="btn" onclick="secondNo()">No</button>
+  `;
+}
+
+function firstNo() {
+  document.getElementById('message').textContent = 'I will respect your feelings ❤️';
+  document.getElementById('buttons').style.display = 'none';
+}
+
+function secondYes() {
+  document.getElementById('message').textContent = 'I am giving a rose to my dream garden 🌹';
+  document.getElementById('buttons').style.display = 'none';
+  const rose = document.getElementById('rose');
+  rose.style.bottom = '50%';
+
+ const animation = document.getElementById('animation');
+  animation.style.display = 'block';
+
+  const roseAnim = document.getElementById('roseAnim');
+  setTimeout(() => {
+    roseAnim.style.left = '210px';
+  }, 1000);
+
+setTimeout(() => {
+    document.getElementById('nextBtn').style.display = 'inline-block';
+  }, 3000);
+}
+
+function secondNo() {
+  document.getElementById('message').textContent = 'I understand 😔 Still, Happy Rose Day!';
+  document.getElementById('buttons').style.display = 'none';
+}
+
+
+function showFinal() {
+  document.getElementById('message').textContent = 'I hope our Rose Day will not end.... I also wish to celebrate evey rose day with you 😘' 
+'HAPPY ROSE DAY';
+  document.getElementById('animation').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+
+
+const nameDisplay = document.createElement('div');
+  nameDisplay.style.fontSize = '2em';
+  nameDisplay.style.marginTop = '20px';
+  nameDisplay.textContent = 'KISHOR ❤️ AMAYA';
+  document.body.appendChild(nameDisplay);
+}
+
+// Generate petals
+for(let i=0; i<30; i++) {
+  const petal = document.createElement('div');
+  petal.classList.add('petal');
+  petal.style.left = Math.random() * window.innerWidth + 'px';
+  petal.style.animationDuration = 4 + Math.random() * 4 + 's';
+  petal.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(petal);
+}
+
+</script>
+</body>
+</html>
